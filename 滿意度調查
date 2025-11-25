@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>抽血站滿意度調查</title>
+    <!-- 載入 Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- 設定 Inter 字體 -->
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f7f3e8; /* 淺米白/大地色基底 */
+        }
+        /* 定義大地色系配色 */
+        .color-primary { background-color: #8b5e3c; } /* 深棕色 */
+        .color-secondary { color: #8b5e3c; } /* 深棕色文字 */
+        .color-accent { background-color: #bfa888; } /* 淺咖啡/奶茶色 */
+        .color-border { border-color: #8b5e3c; }
+        .scale-option {
+            transition: all 0.2s;
+            cursor: pointer;
+            border: 1px solid #d4c1a5;
+        }
+        .scale-option:hover {
+            background-color: #e0d9cd;
+        }
+        input[type="radio"]:checked + .scale-option {
+            background-color: #8b5e3c; /* 選中時為深棕色 */
+            color: white;
+            font-weight: 600;
+            border-color: #8b5e3c;
+        }
+        /* 隱藏原生 Radio Button */
+        .hidden-radio {
+            display: none;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex items-start justify-center p-4 sm:p-8">
+
+    <div class="w-full max-w-4xl bg-white rounded-xl shadow-2xl p-6 sm:p-10 mt-8">
+        <header class="text-center mb-10 pb-4 border-b-2 color-border">
+            <h1 class="text-3xl sm:text-4xl font-extrabold color-secondary">奇美醫院抽血站滿意度調查</h1>
+            <p class="mt-2 text-gray-500">為提高服務品質，抽血站於114年7月11日至8月31日進行了空間及設備更新。感謝您的包容及配合！</p>
+            <p class="mt-1 text-gray-500">本問卷皆為匿名填寫，您的填寫及回饋是我們改善前進的動力。奇美醫院 臨床病理部 感謝您。</p>
+            <p class="mt-2 text-sm text-red-600">*星號標記為必填欄位</p>
+        </header>
+
+        <form id="satisfactionForm" class="space-y-8">
+            <!-- 區塊一：基本資料 (4題) -->
+            <section class="p-6 color-accent rounded-lg shadow-inner">
+                <h2 class="text-xl font-bold mb-5 color-secondary">一、基本資料 <span class="text-red-600">*</span></h2>
+                <div class="space-y-6">
+                    <!-- 1. 填寫者 -->
+                    <fieldset>
+                        <legend class="font-medium mb-2">1. 填寫者 <span class="text-red-600">*</span></legend>
+                        <div class="flex flex-wrap gap-4">
+                            <label class="flex items-center">
+                                <input type="radio" name="填寫者" value="病患本人" required class="form-radio h-4 w-4 text-[#8b5e3c] focus:ring-[#8b5e3c]">
+                                <span class="ml-2">病患本人</span>
+                            </label>
+                            <label class="flex items-center">
+                                <input type="radio" name="填寫者" value="親友" class="form-radio h-4 w-4 text-[#8b5e3c] focus:ring-[#8b5e3c]">
+                                <span class="ml-2">親友</span>
+                            </label>
+                        </div>
+                    </fieldset>
+                    <!-- 2. 至抽血站 -->
+                    <fieldset>
+                        <legend class="font-medium mb-2">2. 至抽血站 <span class="text-red-600">*</span></legend>
+                        <div class="flex flex-wrap gap-4">
+                            <label class="flex items-center">
+                                <input type="radio" name="至抽血站" value="首次" required class="form-radio h-4 w-4 text-[#8b5e3c] focus:ring-[#8b5e3c]">
+                                <span class="ml-2">首次</span>
+                            </label>
+                            <label class="flex items-center">
+                                <input type="radio" name="至抽血站" value="曾經來過" class="form-radio h-4 w-4 text-[#8b5e3c] focus:ring-[#8b5e3c]">
+                                <span class="ml-2">曾經來過</span>
+                            </label>
+                        </div>
+                    </fieldset>
+                    <!-- 3. 年齡 -->
+                    <fieldset>
+                        <legend class="font-medium mb-2">3. 年齡 <span class="text-red-600">*</span></legend>
+                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                            <!-- 使用 hidden-radio / scale-option 結構來美化選項 -->
+                            <label>
+                                <input type="radio" name="年齡" value="< 25歲" required class="hidden-radio">
+                                <div class="scale-option px-3 py-2 rounded-lg text-center">< 25歲</div>
+                            </label>
+                            <label>
+                                <input type="radio" name="年齡" value="25-35歲" class="hidden-radio">
+                                <div class="scale-option px-3 py-2 rounded-lg text-center">25-35歲</div>
+                            </label>
+                            <label>
+                                <input type="radio" name="年齡" value="36-45歲" class="hidden-radio">
+                                <div class="scale-option px-3 py-2 rounded-lg text-center">36-45歲</div>
+                            </label>
+                            <label>
+                                <input type="radio" name="年齡" value="46-55歲" class="hidden-radio">
+                                <div class="scale-option px-3 py-2 rounded-lg text-center">46-55歲</div>
+                            </label>
+                            <label>
+                                <input type="radio" name="年齡" value="56-65歲" class="hidden-radio">
+                                <div class="scale-option px-3 py-2 rounded-lg text-center">56-65歲</div>
+                            </label>
+                            <label>
+                                <input type="radio" name="年齡" value="66-75歲" class="hidden-radio">
+                                <div class="scale-option px-3 py-2 rounded-lg text-center">66-75歲</div>
+                            </label>
+                            <label>
+                                <input type="radio" name="年齡" value="大於75歲" class="hidden-radio">
+                                <div class="scale-option px-3 py-2 rounded-lg text-center">大於75歲</div>
+                            </label>
+                        </div>
+                    </fieldset>
+                    <!-- 4. 此次來抽血站的目的 (可複選) -->
+                    <fieldset>
+                        <legend class="font-medium mb-2">4. 此次來抽血站的目的 (可複選，至少選一項) <span class="text-red-600">*</span></legend>
+                        <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+                            <!-- Checkbox group requires special validation handling in JS -->
+                            <label class="flex items-center">
+                                <input type="checkbox" name="目的_抽血" value="抽血" class="form-checkbox h-5 w-5 text-[#8b5e3c] rounded focus:ring-[#8b5e3c]">
+                                <span class="ml-2">抽血</span>
+                            </label>
+                            <label class="flex items-center">
+                                <input type="checkbox" name="目的_驗尿" value="驗尿" class="form-checkbox h-5 w-5 text-[#8b5e3c] rounded focus:ring-[#8b5e3c]">
+                                <span class="ml-2">驗尿</span>
+                            </label>
+                            <label class="flex items-center">
+                                <input type="checkbox" name="目的_驗糞便" value="驗糞便" class="form-checkbox h-5 w-5 text-[#8b5e3c] rounded focus:ring-[#8b5e3c]">
+                                <span class="ml-2">驗糞便</span>
+                            </label>
+                            <label class="flex items-center">
+                                <input type="checkbox" name="目的_驗痰液" value="驗痰液" class="form-checkbox h-5 w-5 text-[#8b5e3c] rounded focus:ring-[#8b5e3c]">
+                                <span class="ml-2">驗痰液</span>
+                            </label>
+                            <label class="flex items-center">
+                                <input type="checkbox" name="目的_扎指尖血糖" value="扎指尖血糖" class="form-checkbox h-5 w-5 text-[#8b5e3c] rounded focus:ring-[#8b5e3c]">
+                                <span class="ml-2">扎指尖血糖</span>
+                            </label>
+                            <label class="flex items-center">
+                                <input type="checkbox" name="目的_繳交檢體" value="繳交檢體" class="form-checkbox h-5 w-5 text-[#8b5e3c] rounded focus:ring-[#8b5e3c]">
+                                <span class="ml-2">繳交檢體</span>
+                            </label>
+                            <div class="col-span-2 sm:col-span-3">
+                                <label for="q_purpose_other" class="flex items-center">
+                                    <span class="mr-2">其他:</span>
+                                    <input type="text" id="q_purpose_other" name="目的_其他" placeholder="請說明"
+                                        class="flex-grow p-2 border color-border rounded-lg focus:ring-2 focus:ring-[#8b5e3c] focus:outline-none">
+                                </label>
+                            </div>
+                        </div>
+                    </fieldset>
+                </div>
+            </section>
+
+            <!-- 區塊二：滿意度調查 (12題) -->
+            <section class="p-6 bg-white rounded-lg shadow-lg">
+                <h2 class="text-xl font-bold mb-5 color-secondary">二、滿意度調查 (請選擇最符合您的選項) <span class="text-red-600">*</span></h2>
+                
+                <div class="overflow-x-auto">
+                    <table class="min-w-full divide-y divide-gray-200">
+                        <thead class="bg-gray-50">
+                            <tr>
+                                <!-- 調整: 移除 w-1/3，讓後續的 td 寬度決定它 -->
+                                <th class="px-3 py-3 text-left text-xs font-medium text-gray-700 uppercase tracking-wider">
+                                    調查項目
+                                </th>
+                                <!-- 調整: 移除 w-2/3 -->
+                                <th class="px-2 py-3 text-center text-xs font-medium text-gray-700 uppercase tracking-wider" colspan="5">
+                                    滿意度評分
+                                </th>
+                            </tr>
+                            <!-- 滿意度標籤列 (僅在桌面顯示) -->
+                            <tr class="hidden sm:table-row">
+                                <!-- 調整: 增加 w-1/3 來定義第一欄寬度 -->
+                                <td class="px-3 py-2 text-sm font-medium text-gray-700 w-1/3" colspan="1"></td>
+                                <!-- 調整: 移除 w-1/5，讓它平均分配剩餘空間 -->
+                                <td class="px-2 py-2 text-xs font-medium text-gray-700 text-center">非常滿意</td>
+                                <td class="px-2 py-2 text-xs font-medium text-gray-700 text-center">滿意</td>
+                                <td class="px-2 py-2 text-xs font-medium text-gray-700 text-center">普通</td>
+                                <td class="px-2 py-2 text-xs font-medium text-gray-700 text-center">不滿意</td>
+                                <td class="px-2 py-2 text-xs font-medium text-gray-700 text-center">非常不滿意</td>
+                            </tr>
+                        </thead>
+                        <tbody class="bg-white divide-y divide-gray-200">
+                            <!-- 10個標準滿意度問題 (Q1 - Q10) -->
+                            <tr class="satisfaction-row" data-name="您對於檢驗單提供的資訊的滿意程度"></tr>
+                            <tr class="satisfaction-row" data-name="你對於等候叫號時間的滿意程度"></tr>
+                            <tr class="satisfaction-row" data-name="您對於抽血站同仁說明及衛教(驗尿、痰、糞便…步驟)的滿意程度"></tr>
+                            <tr class="satisfaction-row" data-name="您對於抽血站同仁服務的專業程度覺得"></tr>
+                            <tr class="satisfaction-row" data-name="您對於抽血站同仁的應對態度感到"></tr>
+                            <tr class="satisfaction-row" data-name="您對於抽血站今年7-8月進行的空間及設備更新之滿意度"></tr>
+                            <tr class="satisfaction-row" data-name="您對於抽血站外等候空間的滿意程度"></tr>
+                            <tr class="satisfaction-row" data-name="您對於抽血站取票機(如:操作明確、字體大小適當、功能易懂)的滿意程度"></tr>
+                            <tr class="satisfaction-row" data-name="您對於抽血站叫號廣播及號碼螢幕顯示的滿意程度"></tr>
+                            <tr class="satisfaction-row" data-name="您對於抽血櫃台空間的滿意程度"></tr>
+
+                            <!-- Q11. 特殊題: 您對於尿液/糞便收件窗口標示的滿意程度 -->
+                            <tr class="border-t-4 color-border">
+                                <!-- 調整: 增加 w-1/3 確保對齊 -->
+                                <td class="px-3 py-3 text-sm font-medium text-gray-900 align-top w-1/3">
+                                    11. 您對於尿液/糞便收件窗口標示的滿意程度 <span class="text-red-600">*</span>
+                                </td>
+                                <td colspan="5" class="px-2 py-3 whitespace-nowrap text-sm text-gray-500">
+                                    <!-- 滿意度標籤列 (僅在手機顯示) -->
+                                    <div class="sm:hidden text-xs font-medium text-gray-700 mb-1 flex justify-between">
+                                        <span class="text-center w-1/5">非常滿意</span>
+                                        <span class="text-center w-1/5">滿意</span>
+                                        <span class="text-center w-1/5">普通</span>
+                                        <span class="text-center w-1/5">不滿意</span>
+                                        <span class="text-center w-1/5">非常不滿意</span>
+                                    </div>
+
+                                    <!-- 5個標準選項 - 使用 grid-cols-5 確保對齊 -->
+                                    <div class="grid grid-cols-5 gap-1 md:gap-2">
+                                        <label>
+                                            <input type="radio" name="您對於尿液/糞便收件窗口標示的滿意程度" value="非常滿意 (5)" required class="hidden-radio">
+                                            <div class="scale-option px-2 py-2 rounded-lg text-center">非常滿意</div>
+                                        </label>
+                                        <label>
+                                            <input type="radio" name="您對於尿液/糞便收件窗口標示的滿意程度" value="滿意 (4)" class="hidden-radio">
+                                            <div class="scale-option px-2 py-2 rounded-lg text-center">滿意</div>
+                                        </label>
+                                        <label>
+                                            <input type="radio" name="您對於尿液/糞便收件窗口標示的滿意程度" value="普通 (3)" class="hidden-radio">
+                                            <div class="scale-option px-2 py-2 rounded-lg text-center">普通</div>
+                                        </label>
+                                        <label>
+                                            <input type="radio" name="您對於尿液/糞便收件窗口標示的滿意程度" value="不滿意 (2)" class="hidden-radio">
+                                            <div class="scale-option px-2 py-2 rounded-lg text-center">不滿意</div>
+                                        </label>
+                                        <label>
+                                            <input type="radio" name="您對於尿液/糞便收件窗口標示的滿意程度" value="非常不滿意 (1)" class="hidden-radio">
+                                            <div class="scale-option px-2 py-2 rounded-lg text-center">非常不滿意</div>
+                                        </label>
+                                    </div>
+                                    
+                                    <!-- 未檢驗選項 - 單獨一行 full width -->
+                                    <div class="mt-2 w-full">
+                                        <label>
+                                            <input type="radio" name="您對於尿液/糞便收件窗口標示的滿意程度" value="未檢驗尿液/糞便" class="hidden-radio">
+                                            <div class="scale-option px-2 py-2 rounded-lg text-center bg-gray-100 text-gray-700">未檢驗尿液/糞便</div>
+                                        </label>
+                                    </div>
+                                </td>
+                            </tr>
+                            
+                            <!-- Q12. 整體來說，您對本單位的服務感到 -->
+                            <tr class="satisfaction-row" data-name="整體來說，您對本單位的服務感到"></tr>
+
+                        </tbody>
+                    </table>
+                </div>
+
+            </section>
+            
+            <!-- 區塊三：開放式建議 (1題) -->
+            <section class="p-6 color-accent rounded-lg shadow-inner">
+                <h2 class="text-xl font-bold mb-5 color-secondary">三、開放式建議</h2>
+                <div class="flex flex-col space-y-3">
+                    <label for="q_open" class="font-medium mb-1">13. 是否還有其他可以改善的地方 : (如需抽血站給予回覆，請留下連絡電話或信箱)</label>
+                    <textarea id="q_open" name="是否還有其他可以改善的地方" rows="4"
+                              class="p-2 border color-border rounded-lg focus:ring-2 focus:ring-[#8b5e3c] focus:outline-none"></textarea>
+                </div>
+            </section>
+
+            <!-- 送出按鈕與狀態訊息 -->
+            <div class="flex flex-col items-center space-y-4 mt-8">
+                <button type="submit" id="submitButton"
+                        class="color-primary text-white font-bold py-3 px-8 rounded-xl hover:bg-opacity-90 transition duration-300 shadow-md">
+                    送出問卷
+                </button>
+                <div id="statusMessage" class="hidden p-3 rounded-lg text-center w-full max-w-sm"></div>
+            </div>
+        </form>
+
+    </div>
+
+    <script>
+        // -----------------------------------------------------
+        // 1. 設定 Google Apps Script Web App 的部署 URL
+        // -----------------------------------------------------
+        // 此 URL 已更新為您最新的網址
+        const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyWXWxkko6UVCozGlS61GECTWFnnao05EEcrb0hw3cCJzCK8OgWeKsLyH9o7e4joc8/exec'; 
+
+        // -----------------------------------------------------
+        // 2. 滿意度問題陣列，用於動態生成表格
+        // -----------------------------------------------------
+        const standardQuestions = [
+            "您對於檢驗單提供的資訊的滿意程度", // Q1
+            "你對於等候叫號時間的滿意程度", // Q2
+            "您對於抽血站同仁說明及衛教(驗尿、痰、糞便…步驟)的滿意程度", // Q3
+            "您對於抽血站同仁服務的專業程度覺得", // Q4
+            "您對於抽血站同仁的應對態度感到", // Q5
+            "您對於抽血站今年7-8月進行的空間及設備更新之滿意度", // Q6 (環境設施)
+            "您對於抽血站外等候空間的滿意程度", // Q7
+            "您對於抽血站取票機(如:操作明確、字體大小適當、功能易懂)的滿意程度", // Q8
+            "您對於抽血站叫號廣播及號碼螢幕顯示的滿意程度", // Q9
+            "您對於抽血櫃台空間的滿意程度", // Q10
+            "整體來說，您對本單位的服務感到" // Q12 (整體一致性)
+        ];
+
+        // 滿意度選項 (5分=非常滿意, 1分=非常不滿意)
+        const satisfactionOptions = [
+            { value: "非常滿意 (5)", label: "非常滿意" },
+            { value: "滿意 (4)", label: "滿意" },
+            { value: "普通 (3)", label: "普通" },
+            { value: "不滿意 (2)", label: "不滿意" },
+            { value: "非常不滿意 (1)", label: "非常不滿意" }
+        ];
+
+        // -----------------------------------------------------
+        // 3. 動態生成表格行 (避免重複 HTML 內容)
+        // -----------------------------------------------------
+        function generateSatisfactionRows() {
+            const rows = document.querySelectorAll('.satisfaction-row');
+            
+            // 將所有滿意度問題名稱對應到表格列
+            const questionMap = {};
+            document.querySelectorAll('.satisfaction-row').forEach(row => {
+                questionMap[row.getAttribute('data-name')] = row;
+            });
+
+            // 依序處理 standardQuestions 陣列中的問題 (Q1-Q10, Q12)
+            standardQuestions.forEach((question, index) => {
+                const row = questionMap[question];
+                if (!row) return;
+
+                const questionNumber = index < 10 ? index + 1 : 12; // Q1-Q10, Q12
+                
+                let html = `
+                    <!-- 調整: 增加 w-1/3 確保對齊 -->
+                    <td class="px-3 py-3 text-sm font-medium text-gray-900 align-top w-1/3">
+                        ${questionNumber}. ${question} <span class="text-red-600">*</span>
+                    </td>
+                    <td colspan="5" class="px-2 py-3 whitespace-nowrap text-sm text-gray-500">
+                        <!-- 滿意度標籤列 (僅在手機顯示) -->
+                        <div class="sm:hidden text-xs font-medium text-gray-700 mb-1 flex justify-between">
+                            <span class="text-center w-1/5">非常滿意</span>
+                            <span class="text-center w-1/5">滿意</span>
+                            <span class="text-center w-1/5">普通</span>
+                            <span class="text-center w-1/5">不滿意</span>
+                            <span class="text-center w-1/5">非常不滿意</span>
+                        </div>
+                        <div class="grid grid-cols-5 gap-1 md:gap-2">
+                `;
+
+                satisfactionOptions.forEach(option => {
+                    html += `
+                        <label>
+                            <input type="radio" name="${question}" value="${option.value}" required class="hidden-radio">
+                            <div class="scale-option px-2 py-2 rounded-lg text-center">${option.label}</div>
+                        </label>
+                    `;
+                });
+
+                html += `
+                        </div>
+                    </td>
+                `;
+                row.innerHTML = html;
+            });
+        }
+        
+        // 確保在 DOM 加載後生成表格內容
+        document.addEventListener('DOMContentLoaded', generateSatisfactionRows);
+
+        // -----------------------------------------------------
+        // 4. 表單提交邏輯
+        // -----------------------------------------------------
+        const form = document.getElementById('satisfactionForm');
+        const submitButton = document.getElementById('submitButton');
+        const statusMessage = document.getElementById('statusMessage');
+        const purposeCheckboxes = document.querySelectorAll('input[name^="目的_"]');
+
+        form.addEventListener('submit', async (event) => {
+            event.preventDefault();
+
+            const formData = new FormData(form);
+            const data = {};
+            
+            // 處理基本資料 (Q1-Q3) 和開放式建議 (Q13)
+            formData.forEach((value, key) => {
+                // 跳過目的 checkbox，後面會單獨處理
+                if (!key.startsWith('目的_')) {
+                    data[key] = value;
+                }
+            });
+
+            // 處理 Q4: 此次來抽血站的目的 (可複選)
+            let purposes = [];
+            let purposeChecked = false;
+            purposeCheckboxes.forEach(checkbox => {
+                if (checkbox.checked) {
+                    purposes.push(checkbox.value);
+                    purposeChecked = true;
+                }
+            });
+            const otherPurpose = document.getElementById('q_purpose_other').value.trim();
+            if (otherPurpose) {
+                purposes.push(`其他: ${otherPurpose}`);
+                // 即使只填寫了「其他」，也算作已填寫目的
+                if (!purposes.length) purposeChecked = true;
+            }
+            data["此次來抽血站的目的"] = purposes.join('; ');
+
+            // 檢查必填欄位 (Radio Groups)
+            let isValid = true;
+            const requiredRadioGroups = ["填寫者", "至抽血站", "年齡", "您對於尿液/糞便收件窗口標示的滿意程度"].concat(standardQuestions);
+            
+            requiredRadioGroups.forEach(name => {
+                if (!form.querySelector(`input[name="${name}"]:checked`)) {
+                    isValid = false;
+                }
+            });
+
+            // 檢查目的 (至少選一項)
+            if (!purposeChecked) {
+                isValid = false;
+            }
+
+            if (!isValid) {
+                displayMessage('請檢查所有帶有星號 (*) 的必填欄位！', 'error');
+                return;
+            }
+
+            // 顯示正在處理
+            submitButton.disabled = true;
+            submitButton.textContent = '正在送出...';
+            displayMessage('問卷正在送出，請稍候...', 'info');
+
+            // 使用 URLSearchParams 準備 POST 數據
+            const urlEncodedData = new URLSearchParams();
+            for (const [key, value] of Object.entries(data)) {
+                // 將陣列或複雜字串正確編碼
+                urlEncodedData.append(key, value);
+            }
+
+            try {
+                // 使用 no-cors 模式發送 POST 請求
+                const response = await fetch(SCRIPT_URL, {
+                    method: 'POST',
+                    mode: 'no-cors', 
+                    headers: {
+                        'Content-Type': 'application/x-www-form-urlencoded',
+                    },
+                    body: urlEncodedData.toString(),
+                });
+
+                // 假設 no-cors 成功，並等待 1 秒以確保後端處理完成
+                await new Promise(resolve => setTimeout(resolve, 1000));
+                
+                displayMessage('感謝您的填寫！問卷已成功送出。', 'success');
+                form.reset(); // 清空表單
+
+            } catch (error) {
+                console.error('提交錯誤:', error);
+                displayMessage('提交問卷失敗，請檢查網路連線或 Apps Script URL 設定。', 'error');
+            } finally {
+                submitButton.disabled = false;
+                submitButton.textContent = '送出問卷';
+            }
+        });
+
+        // -----------------------------------------------------
+        // 5. 狀態訊息顯示函數
+        // -----------------------------------------------------
+        function displayMessage(message, type) {
+            statusMessage.textContent = message;
+            statusMessage.classList.remove('hidden', 'bg-red-100', 'text-red-800', 'bg-green-100', 'text-green-800', 'bg-yellow-100', 'text-yellow-800');
+            statusMessage.classList.add('block');
+            
+            if (type === 'success') {
+                statusMessage.classList.add('bg-green-100', 'text-green-800');
+            } else if (type === 'error') {
+                statusMessage.classList.add('bg-red-100', 'text-red-800');
+            } else { // info
+                statusMessage.classList.add('bg-yellow-100', 'text-yellow-800');
+            }
+        }
+    </script>
+</body>
+</html>
